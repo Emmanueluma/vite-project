@@ -1,0 +1,109 @@
+.offers{
+    padding: 5rem ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10%;
+}
+.offers .card{
+    background-color: #fff;
+    width: 28%;
+    height: 600px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    top: 0;
+    left: 0;
+}
+.offers .card .text{
+    padding-left: 20px;
+    background-color: #000;
+    height: 65%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap:20px;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px #000;
+}
+.offers .card .text h3{
+    font-size: 1.7rem;
+}
+.offers .card .text p{
+    font-size: 1.1rem;
+    color: var(--dim-color);
+}
+.offers .card .text ul{
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: left;
+    flex-direction: column;
+    gap: 30px;
+}
+.offers .card .text ul li h4{
+    font-size: 1.1rem
+}
+.offers .card .price{
+    background-color: #000;
+    border-radius: 1rem;
+    height: 32%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 0 10px #000;
+}
+.offers .card .price .price-text h4{
+    font-size: 2.5rem;
+    position: relative;
+    top: 0;
+    left: 0;   
+}
+.offers .card .price .price-text h4 span{
+    position: absolute;
+    top: -10px;
+    left: -20px;
+}
+.offers .card .price .price-text p{
+    font-size: 1.2rem;
+    color: var(--dim-color);
+}
+.offers .card .price button{
+    background-color: #fff;
+    padding: 20px 45px;
+    border-radius: .7rem;
+    font-size: 1.2rem;
+    font-weight: 700;;
+}
+.offers .card .float{
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 1rem;
+    padding: .9rem;
+    background-color: var(--dim-color);
+    border-radius: 1rem;
+}
+.offers .card.first{
+    background-color: #fff;
+    color: #000;
+}
+.offers .card.first .price button{
+    background: linear-gradient(to right, #e040fb, #ff9800);
+}
+.offers .card.first .float{
+    background-color: #CCFF00;
+    color: #000;
+}
+.offers .card.first .text{
+    background-color: #fff;
+    box-shadow: 0 0 10px #000;
+}
+.offers .card.first .price{
+    background-color: #fff;
+    box-shadow: 0 0 10px #000;
+}

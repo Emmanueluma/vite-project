@@ -1,0 +1,207 @@
+header{
+    border-top: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    position: relative;
+
+    background-image:
+      radial-gradient(#d9d9d9 1px, transparent 1px);
+
+    background-size: 12px 12px;
+}
+
+/* corner circle */
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+
+  background-image: radial-gradient(#d9d9d9 1px, transparent 1px);
+  background-size: 12px 12px;
+
+  mask-image:
+    radial-gradient(ellipse 60px 60px at top left, black 70%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at top right, black 70%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at bottom left, black 70%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at bottom right, black 70%, transparent 100%);
+  mask-composite: add;
+
+  -webkit-mask-image:
+    radial-gradient(ellipse 60px 60px at top left, black 70%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at top right, black 70%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at bottom left, black 70%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at bottom right, black 70%, transparent 100%);
+  -webkit-mask-composite: source-over;
+}
+header .main-container {
+    width: 95%;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header .main-container .content{
+    width: 50%;
+    height: 100%;
+}
+header .main-container .content#one{
+    padding-left: 3rem;
+    width: 60%;
+    display: flex;
+    justify-content: center ;
+    align-items: bottom;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #fff;
+}
+header .main-container .content#two{
+    width: 40%;
+}
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 1.5s infinite;
+}
+
+@keyframes wave {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(20deg); }
+  40%  { transform: rotate(-10deg); }
+  60%  { transform: rotate(20deg); }
+  80%  { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+header .main-container .content#one .name{
+    background-color: yellow;
+    display: block;
+    width: 250px;
+    padding: .7rem;
+    font-size: 1rem;
+    border-radius: 1.2rem;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 10px 10px 30px 3px rgb(116, 112, 112);
+}
+header .main-container .content#one h1{
+    font-size: 2.8rem;
+}
+header .main-container .content#one h1 span{
+    color: var(--dim-color);
+}
+header .main-container .content#one p{
+    font-size: 1.2rem;
+    color: var(--dim-color);
+    font-family: "Poppins", sans-serif;
+}
+header .main-container .content#one div{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 1rem;
+}
+header .main-container .content#one div button{
+    padding: 1.1rem;
+    width: 200px;
+    height: 50px;
+    font-size: 1rem;
+    background-color: #000;
+    color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    position: relative;
+}
+header .main-container .content#one div button.one {
+    background: linear-gradient(to right, #e040fb, #ff9800);
+    transition: all 0.3s ease;
+    position: relative;
+    /* remove z-index: 1 from here */
+    isolation: auto; /* ensure no new stacking context */
+}
+
+header .main-container .content#one div button.one::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -2.5px;
+    width: calc(100% + 5px);
+    height: calc(100% + 5px);
+    z-index: -1; /* just -1 is enough */
+    border-radius: 12px;
+    background: linear-gradient(45deg, #00ffd5, #ff0055, #ffb300, #00ff22);
+    background-size: 300% 300%;
+    animation: glow-animation 1s linear infinite;
+    opacity: 0;
+}
+header .main-container .content#one div button.one:hover {
+    background: #000;  /* ← change background-color to background */
+
+}
+header .main-container .content#one div button.two::after{
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -2.5px;
+    background-color: red;
+    width: calc(100% + 5px);
+    height: calc(100% + 5px);
+    z-index: -30;
+    border-radius: 12px;
+    transition: opacity 0.4s ease-in-out;
+    /* The Animation */
+    background: linear-gradient(45deg, #00ffd5, #ff0055, #ffb300, #00ff22);
+    background-size: 300% 300%; /* ← add this */
+    animation: glow-animation 1s linear infinite;
+    opacity: 0;
+}
+
+@keyframes glow-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+header .main-container .content#one div button.one:hover::after {
+    opacity: 1;
+}
+header .main-container .content#one div button.two:hover::after {
+    opacity: 1;
+}
+header .main-container .content#one div button.two:hover{
+    background-color: #fff;
+    color: #000;
+}
+header .percent-container{
+    width: 95%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+
+}
+header .percent-container .child{
+    width: 25%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+header .percent-container .child h2{
+    font-size: 2.2rem;
+}
+header .empty{
+    width: 95%;
+    height: 80px;
+}
